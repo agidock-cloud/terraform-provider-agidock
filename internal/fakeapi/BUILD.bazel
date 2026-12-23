@@ -1,0 +1,9 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "fakeapi",
+    testonly = True,
+    srcs = ["fakeapi.go"],
+    importpath = "github.com/agidock-cloud/terraform-provider-agidock/internal/fakeapi",
+    visibility = ["//:__subpackages__"],
+)

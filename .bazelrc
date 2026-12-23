@@ -1,0 +1,3 @@
+test --test_output=errors
+
+try-import %workspace%/.bazelrc.local

@@ -1,0 +1,22 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "client",
+    srcs = [
+        "api.go",
+        "client.go",
+    ],
+    importpath = "github.com/agidock-cloud/terraform-provider-agidock/internal/client",
+    visibility = ["//:__subpackages__"],
+)
+
+go_test(
+    name = "client_test",
+    size = "small",
+    srcs = ["client_test.go"],
+    pure = "on",
+    deps = [
+        ":client",
+        "//internal/fakeapi",
+    ],
+)

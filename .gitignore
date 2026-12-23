@@ -1,0 +1,16 @@
+/bazel-*
+/terraform-provider-agidock
+/dist/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.tfplan
+*.tfrc
+crash.log
+crash.*.log
+.env
+.env.*
+.DS_Store
+/.bazelrc.local

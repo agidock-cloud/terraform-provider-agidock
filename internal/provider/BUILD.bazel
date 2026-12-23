@@ -1,0 +1,43 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "provider",
+    srcs = [
+        "attachment_resource.go",
+        "image_data_source.go",
+        "provider.go",
+        "validate.go",
+        "vm_resource.go",
+        "volume_resource.go",
+    ],
+    importpath = "github.com/agidock-cloud/terraform-provider-agidock/internal/provider",
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//internal/client",
+        "//internal/workflow",
+        "@com_github_hashicorp_terraform_plugin_framework//attr",
+        "@com_github_hashicorp_terraform_plugin_framework//datasource",
+        "@com_github_hashicorp_terraform_plugin_framework//datasource/schema",
+        "@com_github_hashicorp_terraform_plugin_framework//diag",
+        "@com_github_hashicorp_terraform_plugin_framework//path",
+        "@com_github_hashicorp_terraform_plugin_framework//provider",
+        "@com_github_hashicorp_terraform_plugin_framework//provider/schema",
+        "@com_github_hashicorp_terraform_plugin_framework//resource",
+        "@com_github_hashicorp_terraform_plugin_framework//resource/schema",
+        "@com_github_hashicorp_terraform_plugin_framework//resource/schema/booldefault",
+        "@com_github_hashicorp_terraform_plugin_framework//resource/schema/planmodifier",
+        "@com_github_hashicorp_terraform_plugin_framework//resource/schema/stringdefault",
+        "@com_github_hashicorp_terraform_plugin_framework//resource/schema/stringplanmodifier",
+        "@com_github_hashicorp_terraform_plugin_framework//schema/validator",
+        "@com_github_hashicorp_terraform_plugin_framework//types",
+        "@org_golang_x_crypto//ssh",
+    ],
+)
+
+go_test(
+    name = "provider_test",
+    size = "small",
+    srcs = ["validate_test.go"],
+    embed = [":provider"],
+    pure = "on",
+)

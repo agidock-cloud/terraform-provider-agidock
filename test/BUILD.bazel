@@ -1,0 +1,47 @@
+load("@rules_go//go:def.bzl", "go_test")
+
+_TOOLS = [
+    "//:terraform-provider-agidock",
+    "@terraform_cli//:terraform",
+]
+
+_ENV = {
+    "AGIDOCK_PROVIDER_BIN": "$(rlocationpath //:terraform-provider-agidock)",
+    "AGIDOCK_TERRAFORM_BIN": "$(rlocationpath @terraform_cli//:terraform)",
+}
+
+go_test(
+    name = "e2e_test",
+    size = "medium",
+    srcs = [
+        "e2e_test.go",
+        "helpers_test.go",
+        "installation_test.go",
+        "provider_test.go",
+    ],
+    data = _TOOLS + ["//:examples/vm/main.tf"],
+    env = _ENV | {"AGIDOCK_EXAMPLE": "$(rlocationpath //:examples/vm/main.tf)"},
+    pure = "on",
+    deps = [
+        "//internal/client",
+        "//internal/fakeapi",
+    ],
+)
+
+# The live test creates billable resources. Never include it in wildcard runs.
+go_test(
+    name = "acceptance_test",
+    size = "large",
+    srcs = [
+        "acceptance_test.go",
+        "helpers_test.go",
+    ],
+    data = _TOOLS,
+    env = _ENV,
+    pure = "on",
+    tags = [
+        "external",
+        "manual",
+    ],
+    deps = ["//internal/client"],
+)
