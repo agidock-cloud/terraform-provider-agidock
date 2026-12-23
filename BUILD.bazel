@@ -25,5 +25,5 @@ go_binary(
     name = "terraform-provider-agidock",
     embed = [":lib"],
     pure = "on",
-    visibility = ["//test:__pkg__"],
+    visibility = ["//visibility:public"],
 )

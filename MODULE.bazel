@@ -6,7 +6,9 @@ bazel_dep(name = "gazelle", version = "0.47.0")
 go_sdk = use_extension("@rules_go//go:extensions.bzl", "go_sdk")
 go_sdk.download(version = "1.25.14")
 
-go_deps = use_extension("@gazelle//:extensions.bzl", "go_deps")
+# Isolate the proto override so it also works when another Bazel module
+# builds the provider without configuring Gazelle itself.
+go_deps = use_extension("@gazelle//:extensions.bzl", "go_deps", isolate = True)
 go_deps.from_file(go_mod = "//:go.mod")
 
 # terraform-plugin-go ships its generated .pb.go files. Building its .proto
